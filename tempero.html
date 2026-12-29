@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempero de Casa · Demonstração de site com cardápio digital</title>
+<meta name="description" content="Demonstração de site com cardápio digital para o Restaurante Tempero de Casa, em Valinhos.">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgm7otwz2p_8mNqQ93ZRO1drOaH6vnu0zV1-w1Pvl6_wdN049YwE0hZnb-6kazqiyFfHq0UBc29L9FrLDvedMShZFiY71N88KF39_Z-N0gZUf3zdN-ue_-Dc-MKtI6KD7k5R8HO=w1000-h645-k-no">
+<style>
+:root{--terra:#6b3f27;--folha:#3f5c3a;--dourado:#c98b2e;--creme:#fdfaf4;--texto:#2f2a24;--cinza:#736a5f;--linha:#e6ddcd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+header.top{position:sticky;top:0;z-index:50;background:rgba(107,63,39,.97);color:#fff}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand .mark{width:44px;height:44px;border-radius:50%;background:var(--dourado);color:#3a2415;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.2rem;border:1px solid rgba(255,255,255,.3)}
+.brand b{font-family:Georgia,serif;font-size:1.18rem;font-weight:400}
+.brand small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado)}
+nav.main{display:flex;gap:22px;font-size:.83rem;letter-spacing:.09em;text-transform:uppercase}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--dourado)}
+.btn{display:inline-block;background:var(--dourado);color:#2a1a0c;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:.83rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:#dfa03c;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;min-height:72vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(43,25,14,.9) 0%,rgba(43,25,14,.6) 48%,rgba(43,25,14,.25) 100%);z-index:1}
+.hero .inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:80px 22px;width:100%}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.2rem);max-width:560px;color:rgba(255,255,255,.9);margin-bottom:28px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.86rem;color:rgba(255,255,255,.92)}
+.stars{color:var(--dourado);letter-spacing:.12em}
+section{padding:84px 0}
+.sec-head{max-width:660px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;margin:12px 0 10px}
+.sec-head p{color:var(--cinza)}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.box{background:#fff;border:1px solid var(--linha);border-radius:4px;padding:26px 22px}
+.box h3{font-size:1.1rem;margin-bottom:8px;color:var(--terra)}
+.box p{font-size:.9rem;color:var(--cinza)}
+.dias{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.dia{border:1px solid var(--linha);border-radius:4px;background:#fff;overflow:hidden}
+.dia h3{background:var(--folha);color:#fff;padding:12px 18px;letter-spacing:.06em;text-transform:uppercase;font-family:'Helvetica Neue',Arial,sans-serif;font-size:.8rem;font-weight:700}
+.dia .body{padding:8px 18px 16px}
+.item{padding:12px 0;border-bottom:1px dotted var(--linha);display:flex;gap:14px;align-items:baseline}
+.item:last-child{border-bottom:0}
+.item .info{flex:1}
+.item h4{font-family:Georgia,serif;font-size:.99rem;font-weight:400;margin-bottom:2px}
+.item p{font-size:.8rem;color:var(--cinza);line-height:1.45}
+.item .p{font-weight:700;color:var(--terra);white-space:nowrap;font-size:.92rem}
+.horarios{background:var(--folha);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.htable{width:100%;border-collapse:collapse}
+.htable td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.94rem}
+.htable td:last-child{text-align:right;color:rgba(255,255,255,.82)}
+.htable tr.fechado td{color:rgba(255,255,255,.45)}
+.infobox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:28px}
+.infobox h3{color:#fff;font-size:1.28rem;margin-bottom:16px}
+.infobox p{font-size:.93rem;color:rgba(255,255,255,.86);margin-bottom:12px}
+.infobox a{color:#f0c374;text-decoration:none}
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rev{border:1px solid var(--linha);border-radius:4px;padding:26px 24px;background:#fff}
+.rev .stars{color:var(--dourado);margin-bottom:12px;font-size:.9rem}
+.rev p{font-family:Georgia,serif;font-size:.99rem;line-height:1.65;color:#3a3833;font-style:italic}
+.rev footer{margin-top:16px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.cta-final{background:linear-gradient(rgba(43,25,14,.9),rgba(43,25,14,.9)),url('https://lh3.googleusercontent.com/grass-cs/AL4_8Wgm7otwz2p_8mNqQ93ZRO1drOaH6vnu0zV1-w1Pvl6_wdN049YwE0hZnb-6kazqiyFfHq0UBc29L9FrLDvedMShZFiY71N88KF39_Z-N0gZUf3zdN-ue_-Dc-MKtI6KD7k5R8HO=w1000-h645-k-no') center/cover;color:#fff;text-align:center;padding:92px 0}
+.cta-final h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:14px}
+.cta-final p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 28px}
+footer.site{background:#2b1a0f;color:rgba(255,255,255,.62);padding:52px 0 34px;font-size:.86rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-size:1.05rem;font-weight:400;margin-bottom:14px}
+footer.site a{color:rgba(255,255,255,.62);text-decoration:none}
+footer.site li{list-style:none;margin-bottom:9px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);text-decoration:none}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:900px){nav.main{display:none}.hgrid,.dias,.reviews,.grid4,.fgrid{grid-template-columns:1fr}section{padding:60px 0}}
+@media(max-width:520px){.brand b{font-size:1rem}.hero .actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body id="topo">
+<div style="background:#c98b2e;color:#2a1a0c;text-align:center;font-size:.78rem;letter-spacing:.06em;padding:7px 14px;font-weight:700">SITE DE DEMONSTRAÇÃO · exemplo de projeto, não é a página oficial da casa</div>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#topo"><span class="mark">TC</span><span><b>Tempero de Casa</b><small>Valinhos · SP</small></span></a>
+    <nav class="main"><a href="#casa">A casa</a><a href="#cardapio">Almoço</a><a href="#horarios">Horários</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519989507164">Pedir / reservar</a>
+  </div>
+</header>
+<section class="hero">
+  <img class="bg" src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wgm7otwz2p_8mNqQ93ZRO1drOaH6vnu0zV1-w1Pvl6_wdN049YwE0hZnb-6kazqiyFfHq0UBc29L9FrLDvedMShZFiY71N88KF39_Z-N0gZUf3zdN-ue_-Dc-MKtI6KD7k5R8HO=w1000-h645-k-no" alt="Buffet do Tempero de Casa">
+  <div class="inner">
+    <div class="rating"><span class="stars">★★★★★</span> <b>4,6</b> · 302 avaliações</div>
+    <h1>Tempero de Casa<br>Valinhos</h1>
+    <p class="lead">Almoço caseiro no fogão a lenha, buffet com sobremesas e pizza de fermentação natural nas noites de sexta e sábado.</p>
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519989507164">Falar no WhatsApp</a>
+      <a class="btn ghost" href="#cardapio">Ver amostra do cardápio</a>
+    </div>
+  </div>
+</section>
+<section id="casa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Demonstração</div>
+      <h2>Como o site da casa funcionaria</h2>
+      <p>Versão resumida, para mostrar o desenho e a navegação. A versão oficial traz o cardápio completo da semana, os quatro destaques da casa e as avaliações.</p>
+    </div>
+    <div class="grid4">
+      <div class="box"><h3>Fogão a lenha</h3><p>O almoço sai do fogão a lenha: feijão, carnes, assados de frango, lasanha, macarrão ao alioli, escondidinho e moela.</p></div>
+      <div class="box"><h3>Buffet livre</h3><p>Mesa de saladas, acompanhamentos e sobremesas caseiras — doce de banana, doce de leite, arroz doce e ambrosia.</p></div>
+      <div class="box"><h3>Pizza de fermentação natural</h3><p>Nas noites de sexta e sábado, pizza com massa de fermentação natural e molho de tomate italiano.</p></div>
+    </div>
+    <img src="https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4Dsnmh18gWe1yrjH7UbjyiRoXM20IRXutkb-AgPdJhyKPz5cUjgnWTKMA2HKAxDo1dppDBgEnGurEXdRQrGx-T6wgFHHbEJPL6owfAIYnPzWIZdsZ_fpunIyIRxF1SYhf0vk63=w560-h420-k-no" alt="Salão rústico do Tempero de Casa" loading="lazy" style="margin-top:40px;border-radius:4px;box-shadow:0 18px 40px -22px rgba(107,63,39,.5)">
+  </div>
+</section>
+<section id="cardapio" style="background:#fff;border-top:1px solid #e6ddcd;border-bottom:1px solid #e6ddcd">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Amostra</div>
+      <h2>Dois dias da semana</h2>
+      <p>No site oficial entram os seis dias, com as duas opções de cada um e o preço de cada prato.</p>
+    </div>
+    <div class="dias">
+      <article class="dia"><h3>Segunda</h3><div class="body"><div class="item"><div class="info"><h4>Carne Guisada</h4><p>Carne com cenoura, batata e repolho, guarnição padrão (arroz, feijão, macarrão, farofa e salada).</p></div><div class="p">R$ 16,00</div></div><div class="item"><div class="info"><h4>Frango Frito</h4><p>Frango frito com guarnição padrão.</p></div><div class="p">R$ 15,00</div></div></div></article>
+      <article class="dia"><h3>Terça</h3><div class="body"><div class="item"><div class="info"><h4>Bife Acebolado</h4><p>Bife acebolado com guarnição padrão.</p></div><div class="p">R$ 18,00</div></div><div class="item"><div class="info"><h4>Frango Guisado</h4><p>Frango guisado com guarnição padrão.</p></div><div class="p">R$ 16,00</div></div></div></article>
+    </div>
+  </div>
+</section>
+<section class="horarios" id="horarios">
+  <div class="wrap hgrid">
+    <div>
+      <div class="eyebrow">Funcionamento</div>
+      <h2 style="color:#fff;font-size:2.1rem;margin:12px 0 22px">Quando abrimos</h2>
+      <table class="htable"><tr class="fechado"><td>Segunda</td><td>Fechado</td></tr><tr><td>Terça a quinta</td><td>11h – 15h</td></tr><tr><td>Sexta e sábado</td><td>11h – 15h · 18h – 22h</td></tr><tr><td>Domingo</td><td>11h – 15h</td></tr></table>
+    </div>
+    <div class="infobox">
+      <h3>Onde e como falar</h3>
+      <p>Av. Paulista, 866 – Jardim Paulista, Valinhos – SP</p>
+      <p><a target="_blank" rel="noopener" href="https://wa.me/5519989507164">WhatsApp (19) 98950-7164</a></p>
+      <p><a target="_blank" rel="noopener" href="https://instagram.com/temperodecasa_valinhos">@temperodecasa_valinhos</a></p>
+      <p style="margin-bottom:0"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Tempero+de+Casa+Valinhos">Abrir no Google Maps</a></p>
+    </div>
+  </div>
+</section>
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quem já sentou à mesa</div>
+      <h2>4,6 de 5 em 302 avaliações</h2>
+      <p>Uma amostra do que os clientes escreveram no Google.</p>
+    </div>
+    <div class="reviews">
+      <article class="rev"><div class="stars">★★★★★</div><p>“O almoço é bem caseiro e saboroso em fogão a lenha. Tem carne, lasanha, assado de frango, macarrão aioli, escondidinho de carne, moela, fritas, mesa de salada e acompanhamento.”</p><footer>Cliente do Google</footer></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“Pizza com massa de fermentação natural, molho de tomate especial italiano, tudo na medida certa.”</p><footer>Cliente do Google</footer></article>
+    </div>
+  </div>
+</section>
+<section class="cta-final" id="contato">
+  <div class="wrap">
+    <div class="eyebrow">Reservas</div>
+    <h2>Uma mesa em Valinhos</h2>
+    <p>Terça a domingo, no almoço.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519989507164">Falar no WhatsApp</a>
+  </div>
+</section>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Tempero de Casa</h4><p>Comida caseira de fogão a lenha em Valinhos. Almoço de terça a domingo, pizza de fermentação natural nas noites de sexta e sábado.</p></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519989507164">WhatsApp (19) 98950-7164</a></li><li>Telefone (19) 3871-3017</li><li><a href="https://instagram.com/temperodecasa_valinhos">@temperodecasa_valinhos</a></li></ul></div>
+      <div><h4>Onde estamos</h4><ul><li>Av. Paulista, 866 – Jardim Paulista, Valinhos – SP</li><li><a href="https://www.google.com/maps/search/?api=1&query=Restaurante+Tempero+de+Casa+Valinhos">Abrir no Google Maps</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Tempero de Casa · Valinhos – SP</span><span>Fotos e cardápio da própria casa</span></div>
+    <p style="margin-top:18px;font-size:.76rem;color:rgba(255,255,255,.45)">Site de demonstração criado como peça de portfólio. Não é o site oficial do restaurante e não é operado pela casa.</p>
+  </div>
+</footer>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/5519989507164" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 2.5 1 3 .8 3.5.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+</body>
+</html>
