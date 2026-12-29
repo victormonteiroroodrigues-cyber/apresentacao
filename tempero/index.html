@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempero de Casa · Valinhos</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#fdfaf4}
+  #carregando{display:flex;align-items:center;justify-content:center;height:100%;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#736a5f}
+</style>
+</head>
+<body>
+<div id="carregando">Abrindo o site…</div>
+<script>
+(function(){
+  var url = 'https://maestro.adapta.one/api/artifact-links/47c257bf-4adf-4438-874a-7c8ea11baae5/file';
+  fetch(url).then(function(r){ return r.text(); }).then(function(html){
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function(){
+    document.getElementById('carregando').textContent = 'Não foi possível abrir o site agora.';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinhá Joana · Sousas</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#0f1f16}
+  #carregando{display:flex;align-items:center;justify-content:center;height:100%;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#b9c4b8}
+</style>
+</head>
+<body>
+<div id="carregando">Abrindo o site…</div>
+<script>
+(function(){
+  var url = 'https://maestro.adapta.one/api/artifact-links/a3ab15bc-fd6d-4ba2-a331-89d9281d95e2/file';
+  fetch(url).then(function(r){ return r.text(); }).then(function(html){
+    document.open();
+    document.write(html);
+    document.close();
+  }).catch(function(){
+    document.getElementById('carregando').textContent = 'Não foi possível abrir o site agora.';
+  });
+})();
+</script>
+</body>
+</html>
