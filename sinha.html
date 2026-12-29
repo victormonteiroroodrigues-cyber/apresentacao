@@ -6,7 +6,7 @@
 <title>Sinhá Joana · Demonstração de site com cardápio digital</title>
 <meta name="description" content="Demonstração de site com cardápio digital para o Restaurante Sinhá Joana, em Sousas, Campinas.">
 <meta name="robots" content="noindex">
-<meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no">
+<meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8WjZ_GUXc_USDAOEFFNYu1lz605e1brx0wXQUg82So_YKy54lwVo0XMShNW7MfnO3LUGAGzOXfR8r-G1Ex1lm2FcOPwicEFpNPLQIahi8OifqJ2NYkuTZV18E-Bm8-DSam2mo13k6GSPXQCX=w800-h600-k-no">
 <style>
 :root{--verde:#1e3d2b;--verde2:#2a5540;--dourado:#c9a227;--creme:#faf6ee;--texto:#2b2b28;--cinza:#6d6a63;--linha:#e3dccb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -20,7 +20,7 @@ a{color:inherit}
 header.top{position:sticky;top:0;z-index:50;background:rgba(30,61,43,.97);color:#fff}
 .topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;max-width:1180px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,162,39,.6)}
+.brand .mark{width:44px;height:44px;border-radius:50%;background:var(--dourado);color:#241d00;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.02rem;border:1px solid rgba(255,255,255,.28)}
 .brand b{font-family:Georgia,serif;font-size:1.18rem;font-weight:400}
 .brand small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado)}
 nav.main{display:flex;gap:22px;font-size:.83rem;letter-spacing:.09em;text-transform:uppercase}
@@ -43,11 +43,10 @@ section{padding:84px 0}
 .sec-head{max-width:640px;margin-bottom:44px}
 .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;margin:12px 0 10px}
 .sec-head p{color:var(--cinza)}
-.destaques{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.card{background:var(--creme);border:1px solid var(--linha);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
-.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.card .body{padding:20px 22px 24px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/9;width:100%;display:flex;align-items:flex-end;padding:14px 18px;color:rgba(255,255,255,.9);font-family:Georgia,serif;font-size:.95rem;letter-spacing:.04em}
+.card .body{padding:18px 22px 24px}
 .card h3{font-size:1.22rem;margin-bottom:6px}
 .card p{font-size:.92rem;color:var(--cinza)}
 .menu-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
@@ -96,7 +95,7 @@ footer.site li{list-style:none;margin-bottom:9px}
 <header class="top">
   <div class="topin">
     <a class="brand" href="#topo">
-      <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Sinhá Joana">
+      <span class="mark">SJ</span>
       <span><b>Sinhá Joana</b><small>Sousas · Campinas</small></span>
     </a>
     <nav class="main"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a href="#horarios">Horários</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
@@ -123,9 +122,9 @@ footer.site li{list-style:none;margin-bottom:9px}
       <p>Versão resumida, para mostrar o desenho e a navegação. A versão oficial traz o cardápio completo, com 60 itens e preços, fotos do salão e as avaliações do Google.</p>
     </div>
     <div class="cards">
-      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Bobó de camarão" loading="lazy"><div class="body"><h3>Bobó de camarão</h3><p>Camarões grandes, creme de mandioca e dendê. Serve 2.</p></div></article>
-      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjZ_GUXc_USDAOEFFNYu1lz605e1brx0wXQUg82So_YKy54lwVo0XMShNW7MfnO3LUGAGzOXfR8r-G1Ex1lm2FcOPwicEFpNPLQIahi8OifqJ2NYkuTZV18E-Bm8-DSam2mo13k6GSPXQCX=w800-h600-k-no" alt="Talharim Al Mare" loading="lazy"><div class="body"><h3>Talharim Al Mare</h3><p>Massa artesanal com camarões rosa.</p></div></article>
-      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Cocada assada" loading="lazy"><div class="body"><h3>Cocada assada</h3><p>Cocada gratinada com sorvete.</p></div></article>
+      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#1e3d2b,#3c6b4f 60%,#c9a227)">Camarões</div><div class="body"><h3>Bobó de camarão</h3><p>Camarões grandes, creme de mandioca e dendê. Serve 2. R$ 290,00</p></div></article>
+      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#24462f,#4a7a58)">Massas</div><div class="body"><h3>Talharim Al Mare</h3><p>Massa artesanal com camarões rosa e molho de tomate fresco.</p></div></article>
+      <article class="card"><div class="ph" style="background:linear-gradient(135deg,#3c6b4f,#c9a227)">Sobremesas</div><div class="body"><h3>Cocada assada</h3><p>Cocada gratinada, servida morna com sorvete.</p></div></article>
     </div>
   </div>
 </section>
@@ -163,7 +162,7 @@ footer.site li{list-style:none;margin-bottom:9px}
     </div>
     <div class="reviews">
       <article class="rev"><div class="stars">★★★★★</div><p>“Uma experiência simplesmente sensacional. A Sinhá Joana é daqueles lugares que encantam em cada detalhe, num ambiente aconchegante.”</p><footer>Michele Elen · Google</footer></article>
-      <article class="rev"><div class="stars">★★★★★</div><p>“O restaurante é totalmente pet friendly e oferece um ambiente amplo e muito confortável, tanto para os clientes quanto para os pets.”</p><footer>Flávia L. · Google</footer></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“O restaurante é totalmente pet friendly e oferece um ambiente amplo e muito confortável, tanto para os clientes quanto para os animais.”</p><footer>Flávia L. · Google</footer></article>
     </div>
   </div>
 </section>
@@ -198,7 +197,7 @@ footer.site li{list-style:none;margin-bottom:9px}
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519991593645">WhatsApp (19) 99159-3645</a></li><li>Telefone (19) 3258-7740</li><li><a href="mailto:sinhajoana.sj@gmail.com">sinhajoana.sj@gmail.com</a></li><li><a href="https://instagram.com/sinhajoanaoficial">@sinhajoanaoficial</a></li></ul></div>
       <div><h4>Onde estamos</h4><ul><li>R. Treze de Maio, 437 – Sousas, Campinas – SP</li><li><a href="https://www.google.com/maps/search/?api=1&query=Sinha+Joana+Restaurante+Sousas+Campinas">Abrir no Google Maps</a></li></ul></div>
     </div>
-    <div class="copy"><span>© 2026 Sinhá Joana · Sousas, Campinas – SP</span><span>Fotos e cardápio da própria casa</span></div>
+    <div class="copy"><span>© 2026 Sinhá Joana · Sousas, Campinas – SP</span><span>Cardápio e dados da própria casa</span></div>
     <p style="margin-top:18px;font-size:.76rem;color:rgba(255,255,255,.45)">Site de demonstração criado como peça de portfólio. Não é o site oficial do restaurante e não é operado pela casa.</p>
   </div>
 </footer>
