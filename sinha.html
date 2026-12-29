@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinhá Joana · Demonstração de site com cardápio digital</title>
+<meta name="description" content="Demonstração de site com cardápio digital para o Restaurante Sinhá Joana, em Sousas, Campinas.">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no">
+<style>
+:root{--verde:#1e3d2b;--verde2:#2a5540;--dourado:#c9a227;--creme:#faf6ee;--texto:#2b2b28;--cinza:#6d6a63;--linha:#e3dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--texto);background:var(--creme);line-height:1.6}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+header.top{position:sticky;top:0;z-index:50;background:rgba(30,61,43,.97);color:#fff}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid rgba(201,162,39,.6)}
+.brand b{font-family:Georgia,serif;font-size:1.18rem;font-weight:400}
+.brand small{display:block;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado)}
+nav.main{display:flex;gap:22px;font-size:.83rem;letter-spacing:.09em;text-transform:uppercase}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--dourado)}
+.btn{display:inline-block;background:var(--dourado);color:#241d00;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:.83rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:#dcb52f;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;min-height:72vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,36,26,.9) 0%,rgba(18,36,26,.62) 48%,rgba(18,36,26,.28) 100%);z-index:1}
+.hero .inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:80px 22px;width:100%}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.04;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.22rem);max-width:560px;color:rgba(255,255,255,.9);margin-bottom:28px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.86rem;color:rgba(255,255,255,.92)}
+.stars{color:var(--dourado);letter-spacing:.12em}
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.12;margin:12px 0 10px}
+.sec-head p{color:var(--cinza)}
+.destaques{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{background:var(--creme);border:1px solid var(--linha);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.card .body{padding:20px 22px 24px}
+.card h3{font-size:1.22rem;margin-bottom:6px}
+.card p{font-size:.92rem;color:var(--cinza)}
+.menu-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.menu-tabs button{background:transparent;border:1px solid var(--linha);color:var(--cinza);padding:9px 18px;border-radius:999px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.18s;font-family:inherit}
+.menu-tabs button:hover{border-color:var(--dourado);color:var(--verde)}
+.menu-tabs button.active{background:var(--verde);border-color:var(--verde);color:#fff}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.item{padding:16px 0;border-bottom:1px dotted var(--linha);display:flex;gap:16px;align-items:baseline}
+.item .info{flex:1}
+.item h4{font-family:Georgia,serif;font-size:1.04rem;font-weight:400;margin-bottom:3px}
+.item p{font-size:.84rem;color:var(--cinza);line-height:1.5}
+.item .p{font-weight:700;color:var(--verde);white-space:nowrap;font-size:.95rem}
+.horarios{background:var(--verde);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+.htable{width:100%;border-collapse:collapse}
+.htable td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.94rem}
+.htable td:last-child{text-align:right;color:rgba(255,255,255,.82)}
+.htable tr.fechado td{color:rgba(255,255,255,.45)}
+.infobox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:28px}
+.infobox h3{color:#fff;font-size:1.28rem;margin-bottom:16px}
+.infobox p{font-size:.93rem;color:rgba(255,255,255,.85);margin-bottom:12px}
+.infobox a{color:var(--dourado);text-decoration:none}
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.rev{border:1px solid var(--linha);border-radius:4px;padding:26px 24px;background:#fff}
+.rev .stars{color:var(--dourado);margin-bottom:12px;font-size:.9rem}
+.rev p{font-family:Georgia,serif;font-size:1rem;line-height:1.65;color:#3a3833;font-style:italic}
+.rev footer{margin-top:16px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.cta-final{background:linear-gradient(rgba(18,36,26,.88),rgba(18,36,26,.88)),url('https://lh3.googleusercontent.com/grass-cs/AL4_8WjZ_GUXc_USDAOEFFNYu1lz605e1brx0wXQUg82So_YKy54lwVo0XMShNW7MfnO3LUGAGzOXfR8r-G1Ex1lm2FcOPwicEFpNPLQIahi8OifqJ2NYkuTZV18E-Bm8-DSam2mo13k6GSPXQCX=w800-h600-k-no') center/cover;color:#fff;text-align:center;padding:96px 0}
+.cta-final h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:14px}
+.cta-final p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 28px}
+footer.site{background:#14261b;color:rgba(255,255,255,.62);padding:52px 0 34px;font-size:.86rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-size:1.05rem;font-weight:400;margin-bottom:14px}
+footer.site a{color:rgba(255,255,255,.62);text-decoration:none}
+footer.site li{list-style:none;margin-bottom:9px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);text-decoration:none}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:900px){nav.main{display:none}.hgrid,.reviews,.cards,.fgrid{grid-template-columns:1fr}section{padding:60px 0}}
+@media(max-width:520px){.brand b{font-size:1rem}.hero .actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body id="topo">
+<div style="background:#c9a227;color:#241d00;text-align:center;font-size:.78rem;letter-spacing:.06em;padding:7px 14px;font-weight:700">SITE DE DEMONSTRAÇÃO · exemplo de projeto, não é a página oficial da casa</div>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#topo">
+      <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Sinhá Joana">
+      <span><b>Sinhá Joana</b><small>Sousas · Campinas</small></span>
+    </a>
+    <nav class="main"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a href="#horarios">Horários</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519991593645">Reservar</a>
+  </div>
+</header>
+<section class="hero">
+  <img class="bg" src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjZ_GUXc_USDAOEFFNYu1lz605e1brx0wXQUg82So_YKy54lwVo0XMShNW7MfnO3LUGAGzOXfR8r-G1Ex1lm2FcOPwicEFpNPLQIahi8OifqJ2NYkuTZV18E-Bm8-DSam2mo13k6GSPXQCX=w800-h600-k-no" alt="Salão do Sinhá Joana">
+  <div class="inner">
+    <div class="rating"><span class="stars">★★★★★</span> <b>4,7</b> · 193 avaliações</div>
+    <h1>Sinhá Joana<br>em Sousas</h1>
+    <p class="lead">Feijoada, ossobuco e camarões que servem dois, num jardim com jabuticabeiras. Cardápio, horários e reserva direto pelo celular.</p>
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519991593645">Reservar no WhatsApp</a>
+      <a class="btn ghost" href="#cardapio">Ver amostra do cardápio</a>
+    </div>
+  </div>
+</section>
+<section id="casa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Demonstração</div>
+      <h2>Como o site da casa funcionaria</h2>
+      <p>Versão resumida, para mostrar o desenho e a navegação. A versão oficial traz o cardápio completo, com 60 itens e preços, fotos do salão e as avaliações do Google.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Bobó de camarão" loading="lazy"><div class="body"><h3>Bobó de camarão</h3><p>Camarões grandes, creme de mandioca e dendê. Serve 2.</p></div></article>
+      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjZ_GUXc_USDAOEFFNYu1lz605e1brx0wXQUg82So_YKy54lwVo0XMShNW7MfnO3LUGAGzOXfR8r-G1Ex1lm2FcOPwicEFpNPLQIahi8OifqJ2NYkuTZV18E-Bm8-DSam2mo13k6GSPXQCX=w800-h600-k-no" alt="Talharim Al Mare" loading="lazy"><div class="body"><h3>Talharim Al Mare</h3><p>Massa artesanal com camarões rosa.</p></div></article>
+      <article class="card"><img src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wib_kRfxBT1tHMqLzLggyeD3bNhkgAnZWErfOkcc_Zsa_xn96Q56zcoQHs9g3a3eVWj1dCxIXcB0QUmkis1Ag0hVgRj9xJDHEQb_xGIbCSLDBxq90R2OWB_RRPCWyEdEQzIblnw3kFzM29b=w1000-h750-k-no" alt="Cocada assada" loading="lazy"><div class="body"><h3>Cocada assada</h3><p>Cocada gratinada com sorvete.</p></div></article>
+    </div>
+  </div>
+</section>
+<section id="cardapio" style="background:#fff;border-top:1px solid #e3dccb;border-bottom:1px solid #e3dccb">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Amostra</div>
+      <h2>Um pedaço do cardápio</h2>
+      <p>Três categorias, três itens cada. No site oficial entram as dez categorias, com descrição e preço de cada prato.</p>
+    </div>
+    <div class="menu-tabs"><button type="button" class="menu-tab active" data-tab="d0">Entradas</button><button type="button" class="menu-tab" data-tab="d1">Camarões</button><button type="button" class="menu-tab" data-tab="d2">Peixes</button></div>
+    <div class="menu-panel active" id="d0">
+      <div class="item"><div class="info"><h4>Casquinha de Siri Gratinada</h4><p>Recheio cremoso de siri com toque de parmesão, gratinado até a perfeição.</p></div><div class="p">R$ 38,00</div></div>
+      <div class="item"><div class="info"><h4>Escondidinho de Camarão</h4><p>Purê de mandioca cremoso com camarões suculentos, gratinado com parmesão. Acompanha torradas temperadas.</p></div><div class="p">R$ 87,00</div></div>
+      <div class="item"><div class="info"><h4>Escondidinho de Carne-seca</h4><p>Purê de mandioca com carne seca desfiada, finalizado com parmesão gratinado.</p></div><div class="p">R$ 76,00</div></div>
+    </div>
+    <div class="menu-panel" id="d1">
+      <div class="item"><div class="info"><h4>Bobó de Camarão</h4><p>Camarões grandes, creme de mandioca, leite de coco e dendê. Acompanha arroz, farofa de banana e batata palha. Serve 2.</p></div><div class="p">R$ 290,00</div></div>
+      <div class="item"><div class="info"><h4>Camarão na Moranga</h4><p>Camarões ao molho cremoso de catupiry e ervas frescas, servidos na moranga assada. Serve 2.</p></div><div class="p">R$ 290,00</div></div>
+      <div class="item"><div class="info"><h4>Camarão ao Champagne</h4><p>Camarões salteados no champagne com catupiry, creme de leite, cebola e tomate. Serve 2.</p></div><div class="p">R$ 290,00</div></div>
+    </div>
+    <div class="menu-panel" id="d2">
+      <div class="item"><div class="info"><h4>Moqueca de Camarões</h4><p>Clássico brasileiro com leite de coco, dendê, cebola, tomate e pimentões. Acompanha arroz e batata palha. Serve 2.</p></div><div class="p">R$ 290,00</div></div>
+      <div class="item"><div class="info"><h4>Abadejo da Sinha</h4><p>Filé de abadejo com camarões em molho de tomate fresco e ervas, arroz, legumes sauté e batata palha. Serve 2.</p></div><div class="p">R$ 270,00</div></div>
+      <div class="item"><div class="info"><h4>Abadejo à Belle Meunière</h4><p>Filé de abadejo com camarões, alcaparras e champignon, com arroz e purê de batata. Serve 2.</p></div><div class="p">R$ 270,00</div></div>
+    </div>
+  </div>
+</section>
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quem já sentou à mesa</div>
+      <h2>4,7 de 5 em 193 avaliações</h2>
+      <p>Uma amostra do que os clientes escreveram no Google.</p>
+    </div>
+    <div class="reviews">
+      <article class="rev"><div class="stars">★★★★★</div><p>“Uma experiência simplesmente sensacional. A Sinhá Joana é daqueles lugares que encantam em cada detalhe, num ambiente aconchegante.”</p><footer>Michele Elen · Google</footer></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“O restaurante é totalmente pet friendly e oferece um ambiente amplo e muito confortável, tanto para os clientes quanto para os pets.”</p><footer>Flávia L. · Google</footer></article>
+    </div>
+  </div>
+</section>
+<section class="horarios" id="horarios">
+  <div class="wrap hgrid">
+    <div>
+      <div class="eyebrow">Funcionamento</div>
+      <h2 style="color:#fff;font-size:2.1rem;margin:12px 0 22px">Quando abrimos</h2>
+      <table class="htable"><tr class="fechado"><td>Segunda</td><td>Fechado</td></tr><tr><td>Terça a quinta</td><td>11h30 – 14h30</td></tr><tr><td>Sexta</td><td>11h30 – 14h30 · 18h – 23h</td></tr><tr><td>Sábado</td><td>11h30 – 16h30 · 18h30 – 23h</td></tr><tr><td>Domingo e feriados</td><td>11h30 – 17h</td></tr></table>
+    </div>
+    <div class="infobox">
+      <h3>Onde e como falar</h3>
+      <p>R. Treze de Maio, 437 – Sousas, Campinas – SP</p>
+      <p><a target="_blank" rel="noopener" href="https://wa.me/5519991593645">WhatsApp (19) 99159-3645</a></p>
+      <p><a target="_blank" rel="noopener" href="https://instagram.com/sinhajoanaoficial">@sinhajoanaoficial</a></p>
+      <p style="margin-bottom:0"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Sinha+Joana+Restaurante+Sousas+Campinas">Abrir no Google Maps</a></p>
+    </div>
+  </div>
+</section>
+<section class="cta-final" id="contato">
+  <div class="wrap">
+    <div class="eyebrow">Reservas</div>
+    <h2>Uma mesa no meio do verde</h2>
+    <p>Terça a domingo, em Sousas.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519991593645">Falar no WhatsApp</a>
+  </div>
+</section>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Sinhá Joana</h4><p>Cozinha brasileira de raiz em Sousas. Casa pioneira do Cambuí nos anos 70, reaberta em Sousas para servir feijoada, ossobuco, moqueca e pratos que sempre servem dois.</p></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519991593645">WhatsApp (19) 99159-3645</a></li><li>Telefone (19) 3258-7740</li><li><a href="mailto:sinhajoana.sj@gmail.com">sinhajoana.sj@gmail.com</a></li><li><a href="https://instagram.com/sinhajoanaoficial">@sinhajoanaoficial</a></li></ul></div>
+      <div><h4>Onde estamos</h4><ul><li>R. Treze de Maio, 437 – Sousas, Campinas – SP</li><li><a href="https://www.google.com/maps/search/?api=1&query=Sinha+Joana+Restaurante+Sousas+Campinas">Abrir no Google Maps</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Sinhá Joana · Sousas, Campinas – SP</span><span>Fotos e cardápio da própria casa</span></div>
+    <p style="margin-top:18px;font-size:.76rem;color:rgba(255,255,255,.45)">Site de demonstração criado como peça de portfólio. Não é o site oficial do restaurante e não é operado pela casa.</p>
+  </div>
+</footer>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/5519991593645" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 2.5 1 3 .8 3.5.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<script>
+document.querySelectorAll('.menu-tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.menu-tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.menu-panel').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+</script>
+</body>
+</html>
