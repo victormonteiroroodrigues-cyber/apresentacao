@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal do Líbano · Demonstração de site com cardápio digital</title>
+<meta name="description" content="Demonstração de site com cardápio digital para o Portal do Líbano Cozinha Libanesa, em Valinhos.">
+<meta name="robots" content="noindex">
+<meta property="og:image" content="https://lh3.googleusercontent.com/grass-cs/AL4_8WjU2JSYG9DRuFW8caHrN5zVvlJVgvysuQ1Oq14mxd6_OOaGQoiHwfW36zymg-GlAfUP40KDf2kU_bUR2iXfyeqy8Z9ek0nnUjtqhCxlwJoDVFGPsiM6kIdoQhQNJe-ri7viPHjP=w1000-h751-k-no">
+<style>
+:root{--bordo:#6d2233;--areia:#f6efe4;--dourado:#c1902f;--texto:#2b2724;--cinza:#6f675e;--linha:#e6dccd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--texto);background:var(--areia);line-height:1.6}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado);font-weight:700}
+header.top{position:sticky;top:0;z-index:50;background:rgba(109,34,51,.97);color:#fff}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand .mark{width:46px;height:46px;border-radius:50%;background:var(--dourado);color:#3a1a12;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.05rem;border:1px solid rgba(255,255,255,.3)}
+.brand b{font-family:Georgia,serif;font-size:1.16rem;font-weight:400;display:block}
+.brand small{display:block;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado)}
+nav.main{display:flex;gap:20px;font-size:.81rem;letter-spacing:.09em;text-transform:uppercase}
+nav.main a{text-decoration:none;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--dourado)}
+.btn{display:inline-block;background:var(--dourado);color:#2a1a0c;text-decoration:none;padding:12px 24px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:#d6a43c;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;min-height:70vh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(43,14,22,.92) 0%,rgba(43,14,22,.62) 48%,rgba(43,14,22,.25) 100%);z-index:1}
+.hero .inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:80px 22px;width:100%}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.05;margin:14px 0 18px}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.2rem);max-width:560px;color:rgba(255,255,255,.9);margin-bottom:28px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.86rem;color:rgba(255,255,255,.92)}
+.stars{color:var(--dourado);letter-spacing:.12em}
+section{padding:80px 0}
+.sec-head{max-width:660px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(1.85rem,3.5vw,2.6rem);line-height:1.12;margin:12px 0 10px}
+.sec-head p{color:var(--cinza)}
+.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.box{background:#fff;border:1px solid var(--linha);border-radius:4px;padding:26px 22px}
+.box h3{font-size:1.08rem;margin-bottom:8px;color:var(--bordo)}
+.box p{font-size:.9rem;color:var(--cinza)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.tabs button{background:transparent;border:1px solid var(--linha);color:var(--cinza);padding:9px 17px;border-radius:999px;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;font-family:inherit;transition:.18s}
+.tabs button:hover{border-color:var(--dourado);color:var(--bordo)}
+.tabs button.active{background:var(--bordo);border-color:var(--bordo);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 46px}
+.item{padding:15px 0;border-bottom:1px dotted var(--linha);display:flex;gap:16px;align-items:baseline}
+.item .info{flex:1}
+.item h4{font-family:Georgia,serif;font-size:1.02rem;font-weight:400;margin-bottom:3px}
+.item p{font-size:.83rem;color:var(--cinza);line-height:1.5}
+.item .p{font-weight:700;color:var(--bordo);white-space:nowrap;font-size:.92rem}
+.horarios{background:var(--bordo);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:start}
+.htable{width:100%;border-collapse:collapse}
+.htable td{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.94rem}
+.htable td:last-child{text-align:right;color:rgba(255,255,255,.82)}
+.htable tr.fechado td{color:rgba(255,255,255,.45)}
+.infobox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:4px;padding:28px}
+.infobox h3{color:#fff;font-size:1.24rem;margin-bottom:16px}
+.infobox p{font-size:.92rem;color:rgba(255,255,255,.86);margin-bottom:12px}
+.infobox a{color:#efc96d;text-decoration:none}
+.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.rev{border:1px solid var(--linha);border-radius:4px;padding:26px 24px;background:#fff}
+.rev .stars{color:var(--dourado);margin-bottom:12px;font-size:.9rem}
+.rev p{font-family:Georgia,serif;font-size:.98rem;line-height:1.65;color:#3a3532;font-style:italic}
+.rev footer{margin-top:16px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.cta{background:linear-gradient(rgba(43,14,22,.9),rgba(43,14,22,.9)),url('https://lh3.googleusercontent.com/grass-cs/AL4_8WjU2JSYG9DRuFW8caHrN5zVvlJVgvysuQ1Oq14mxd6_OOaGQoiHwfW36zymg-GlAfUP40KDf2kU_bUR2iXfyeqy8Z9ek0nnUjtqhCxlwJoDVFGPsiM6kIdoQhQNJe-ri7viPHjP=w1000-h751-k-no') center/cover;color:#fff;text-align:center;padding:90px 0}
+.cta h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+.cta p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 28px}
+footer.site{background:#2a0d15;color:rgba(255,255,255,.6);padding:52px 0 34px;font-size:.85rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:38px;margin-bottom:32px}
+footer.site h4{color:#fff;font-family:Georgia,serif;font-size:1.02rem;font-weight:400;margin-bottom:14px}
+footer.site a{color:rgba(255,255,255,.6);text-decoration:none}
+footer.site li{list-style:none;margin-bottom:9px}
+.copy{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.77rem}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.45);text-decoration:none}
+.wa-float svg{width:30px;height:30px}
+@media(max-width:900px){nav.main{display:none}.hgrid,.grid2,.boxes,.reviews,.fgrid{grid-template-columns:1fr}section{padding:58px 0}}
+@media(max-width:520px){.brand b{font-size:1rem}.hero .actions .btn{width:100%;text-align:center}}
+</style>
+</head>
+<body id="topo">
+<div style="background:#c1902f;color:#2a1a0c;text-align:center;font-size:.77rem;letter-spacing:.06em;padding:7px 14px;font-weight:700">SITE DE DEMONSTRAÇÃO · exemplo de projeto, não é a página oficial da casa</div>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#topo"><span class="mark">PL</span>
+      <span><b>Portal do Líbano</b><small>Cozinha Libanesa · Valinhos</small></span></a>
+    <nav class="main"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a href="#horarios">Horários</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519995549554">Pedir no WhatsApp</a>
+  </div>
+</header>
+<section class="hero">
+  <img class="bg" src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjU2JSYG9DRuFW8caHrN5zVvlJVgvysuQ1Oq14mxd6_OOaGQoiHwfW36zymg-GlAfUP40KDf2kU_bUR2iXfyeqy8Z9ek0nnUjtqhCxlwJoDVFGPsiM6kIdoQhQNJe-ri7viPHjP=w1000-h751-k-no" alt="Fachada do Portal do Líbano em Valinhos">
+  <div class="inner">
+    <div class="rating"><span class="stars">★★★★★</span> <b>4,7</b> · 393 avaliações</div>
+    <h1>Portal do Líbano<br>Valinhos</h1>
+    <p class="lead">Cozinha libanesa artesanal: esfihas de massa fina, kibes, falafel e pratos quentes feitos na hora.</p>
+    <div class="actions">
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519995549554">Pedir no WhatsApp</a>
+      <a class="btn ghost" href="#cardapio">Ver amostra do cardápio</a>
+    </div>
+  </div>
+</section>
+<section id="casa">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Demonstração</div>
+      <h2>Como o site da casa funcionaria</h2>
+      <p>Versão resumida, para mostrar o desenho e a navegação. A versão oficial traz o cardápio completo, com as oito categorias e todos os preços.</p>
+    </div>
+    <div class="boxes">
+      <div class="box"><h3>Feito na hora</h3><p>Massa fina aberta na mão, esfihas assadas no pedido.</p></div>
+      <div class="box"><h3>Empório na loja</h3><p>Esfihas, kibes e pastas para levar congelados.</p></div>
+      <div class="box"><h3>Delivery</h3><p>Segunda a sábado, a partir das 18h.</p></div>
+    </div>
+    <img src="https://lh3.googleusercontent.com/grass-cs/AL4_8WiRHqny6MGjbjUUBa4ZIqej5os1FRyMe1kjjYzAeVLxvBlTDJ4Hhq_v7nTVraOCjPw9-ObBnLaVmlxoqK03ZdgJZ3v05ORVNbS6VcnBX0Nn-8Zvt_EpT7KLvB_jIJ9S4cXQ91kqBw=w560-h267-k-no" alt="Mesa com pratos árabes" loading="lazy" style="margin-top:38px;border-radius:4px;box-shadow:0 18px 40px -22px rgba(109,34,51,.5)">
+  </div>
+</section>
+<section id="cardapio" style="background:#fff;border-top:1px solid #e6dccd;border-bottom:1px solid #e6dccd">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Amostra</div>
+      <h2>Um pedaço do cardápio</h2>
+      <p>Três categorias. No site oficial entram as oito, com todos os itens e preços.</p>
+    </div>
+    <div class="tabs"><button type="button" class="tab active" data-tab="c0">Esfihas, kibes e falafel</button><button type="button" class="tab" data-tab="c1">Combinados</button><button type="button" class="tab" data-tab="c2">Pães e pastas</button></div>
+    <div class="panel active" id="c0"><div class="grid2"><div class="item"><div class="info"><h4>Esfiha aberta de carne</h4><p>Massa leve e fina, coberta com carne temperada.</p></div><div class="p">R$ 9,50</div></div><div class="item"><div class="info"><h4>Esfiha aberta de queijo</h4><p>Queijo derretido sobre a massa fina, assada na hora.</p></div><div class="p">R$ 9,50</div></div><div class="item"><div class="info"><h4>Esfiha aberta de zathar</h4><p>A mais tradicional do Oriente Médio.</p></div><div class="p">R$ 9,50</div></div><div class="item"><div class="info"><h4>Esfiha aberta de mohamara</h4><p>Pimentão vermelho, nozes e mussarela.</p></div><div class="p">R$ 9,90</div></div><div class="item"><div class="info"><h4>Kibe frito</h4><p>Campeão de vendas, crocante por fora.</p></div><div class="p">R$ 11,00</div></div><div class="item"><div class="info"><h4>Falafel · 6 unidades</h4><p>Acompanha molho tahine.</p></div><div class="p">R$ 33,00</div></div></div></div>
+    <div class="panel" id="c1"><div class="grid2"><div class="item"><div class="info"><h4>Entradinhas</h4><p>100 g de cada pasta árabe e 6 pães sírios.</p></div><div class="p">R$ 78,65</div></div><div class="item"><div class="info"><h4>Combinado Ideal</h4><p>Cinco esfihas e um kibe.</p></div><div class="p">R$ 46,10</div></div><div class="item"><div class="info"><h4>Combinado 10</h4><p>Dez esfihas abertas.</p></div><div class="p">R$ 87,45</div></div><div class="item"><div class="info"><h4>Combinado 15</h4><p>Cinco kibes e dez esfihas.</p></div><div class="p">R$ 133,10</div></div></div></div>
+    <div class="panel" id="c2"><div class="grid2"><div class="item"><div class="info"><h4>Pão sírio · unidade</h4><p>Feito na casa.</p></div><div class="p">R$ 2,65</div></div><div class="item"><div class="info"><h4>Cesta de pães sírios</h4><p>6 unidades.</p></div><div class="p">R$ 12,10</div></div><div class="item"><div class="info"><h4>Homus 100 g / 200 g</h4><p>Grão-de-bico, tahine e limão.</p></div><div class="p">R$ 16,50 / 32,90</div></div><div class="item"><div class="info"><h4>Mohamara 100 g / 200 g</h4><p>Pimentão, nozes e especiarias.</p></div><div class="p">R$ 20,00 / 36,60</div></div></div></div>
+  </div>
+</section>
+<section class="horarios" id="horarios">
+  <div class="wrap hgrid">
+    <div>
+      <div class="eyebrow">Funcionamento</div>
+      <h2 style="color:#fff;font-size:2rem;margin:12px 0 22px">Quando abrimos</h2>
+      <table class="htable"><tr><td>Segunda a sábado</td><td>10h – 21h30</td></tr><tr class="fechado"><td>Domingo</td><td>Fechado</td></tr></table>
+    </div>
+    <div class="infobox">
+      <h3>Onde e como falar</h3>
+      <p>Av. Onze de Agosto, 1944 – Vila Embaré, Valinhos – SP</p>
+      <p><a target="_blank" rel="noopener" href="https://wa.me/5519995549554">WhatsApp (19) 99554-9554</a></p>
+      <p><a target="_blank" rel="noopener" href="https://instagram.com/portaldolibanocozinhalibanesa">@portaldolibanocozinhalibanesa</a></p>
+      <p style="margin-bottom:0"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Portal+do+Líbano+Cozinha+Libanesa+Valinhos">Abrir no Google Maps</a></p>
+    </div>
+  </div>
+</section>
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Quem já sentou à mesa</div>
+      <h2>4,7 de 5 em 393 avaliações</h2>
+      <p>Uma amostra do que os clientes escreveram no Google.</p>
+    </div>
+    <div class="reviews">
+      <article class="rev"><div class="stars">★★★★★</div><p>“A melhor culinária árabe tradicional e artesanal de Valinhos. Tudo fresquinho, feito na hora. O falafel chegou na mesa quentinho.”</p><footer>Marina Fernandes · Google</footer></article>
+      <article class="rev"><div class="stars">★★★★★</div><p>“Ambiente aconchegante e agradável, comida maravilhosamente bem feita e muito saborosa.”</p><footer>Rafael Jortez · Google</footer></article>
+    </div>
+  </div>
+</section>
+<section class="cta" id="contato">
+  <div class="wrap">
+    <div class="eyebrow">Pedidos</div>
+    <h2>Uma mesa em Valinhos</h2>
+    <p>Na loja, no empório ou no delivery.</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5519995549554">Falar no WhatsApp</a>
+  </div>
+</section>
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Portal do Líbano</h4><p>Cozinha libanesa artesanal em Valinhos. Esfihas, kibes, falafel, pratos quentes e doces árabes, feitos na hora.</p></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5519995549554">WhatsApp (19) 99554-9554</a></li><li>Telefone (19) 3871-7858</li><li><a href="https://instagram.com/portaldolibanocozinhalibanesa">@portaldolibanocozinhalibanesa</a></li></ul></div>
+      <div><h4>Onde estamos</h4><ul><li>Av. Onze de Agosto, 1944 – Vila Embaré, Valinhos – SP</li><li><a href="https://www.google.com/maps/search/?api=1&query=Portal+do+Líbano+Cozinha+Libanesa+Valinhos">Abrir no Google Maps</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Portal do Líbano · Valinhos – SP</span><span>Cardápio e preços da casa</span></div>
+    <p style="margin-top:18px;font-size:.75rem;color:rgba(255,255,255,.45)">Site de demonstração criado como peça de portfólio. Não é o site oficial e não é operado pela casa.</p>
+  </div>
+</footer>
+<a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/5519995549554" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.2.2 2.1 3.2 5.1 4.4 2.5 1 3 .8 3.5.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')})});
+</script>
+</body>
+</html>
